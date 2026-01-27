@@ -43,11 +43,11 @@ function isFeatureEnabledForUser(featureName, userId) {
   const feature = featureFlags[featureName];
   if (!feature) return false;
   
-  // If feature is fully disabled, return false
-  if (!feature.enabled && feature.rollout === 0) return false;
+  // If feature is explicitly disabled, no users should get it
+  if (!feature.enabled) return false;
   
   // If feature is fully enabled, return true
-  if (feature.enabled && feature.rollout === 100) return true;
+  if (feature.rollout === 100) return true;
   
   // Gradual rollout based on user hash
   const userHash = getUserHash(userId);
@@ -119,7 +119,7 @@ app.get('/api/user-features/:userId', (req, res) => {
   Object.keys(featureFlags).forEach(featureName => {
     enabledFeatures[featureName] = isFeatureEnabledForUser(featureName, userId);
   });
-  
+
   res.json({
     success: true,
     userId,
