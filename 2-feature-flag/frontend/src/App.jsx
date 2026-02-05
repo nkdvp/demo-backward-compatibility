@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-const API_URL = 'http://localhost:3001/api';
+const API_URL = 'http://localhost:3002/api';
 
 export default function FeatureFlagDemo() {
   const [flags, setFlags] = useState({});
@@ -32,7 +32,7 @@ export default function FeatureFlagDemo() {
       setLoading(false);
     } catch (error) {
       console.error('Error fetching flags:', error);
-      setError('Failed to fetch flags. Make sure the backend server is running on http://localhost:3001');
+      setError('Failed to fetch flags. Make sure the backend server is running on http://localhost:3002');
       setLoading(false);
     }
   };
@@ -50,7 +50,7 @@ export default function FeatureFlagDemo() {
       setUserFeatures(data.features);
     } catch (error) {
       console.error('Error fetching user features:', error);
-      setError('Failed to fetch user features. Make sure the backend server is running on http://localhost:3001');
+      setError('Failed to fetch user features. Make sure the backend server is running on http://localhost:3002');
     }
   };
 
@@ -67,7 +67,7 @@ export default function FeatureFlagDemo() {
       fetchUserFeatures();
     } catch (error) {
       console.error('Error toggling flag:', error);
-      setError('Failed to toggle flag. Make sure the backend server is running on http://localhost:3001');
+      setError('Failed to toggle flag. Make sure the backend server is running on http://localhost:3002');
     }
   };
 
@@ -88,7 +88,7 @@ export default function FeatureFlagDemo() {
       fetchUserFeatures();
     } catch (error) {
       console.error('Error updating rollout:', error);
-      setError('Failed to update rollout. Make sure the backend server is running on http://localhost:3001');
+      setError('Failed to update rollout. Make sure the backend server is running on http://localhost:3002');
     }
   };
 
@@ -105,7 +105,7 @@ export default function FeatureFlagDemo() {
       fetchUserFeatures();
     } catch (error) {
       console.error('Error resetting flags:', error);
-      setError('Failed to reset flags. Make sure the backend server is running on http://localhost:3001');
+      setError('Failed to reset flags. Make sure the backend server is running on http://localhost:3002');
     }
   };
 
